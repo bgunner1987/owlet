@@ -1,6 +1,10 @@
 # Changelog
 
 <!--next-version-placeholder-->
+## 2026.12.0 (2026-12-05)
+### Fix
+* Fix the options dialog, which crashed on Home Assistant 2025.12 and later because the flow assigned `config_entry` itself.
+
 ## 2026.9.3 (2026-09-02)
 ### Fix
 * Preserve refreshed tokens across device discovery and version checks so Home Assistant can persist them reliably.

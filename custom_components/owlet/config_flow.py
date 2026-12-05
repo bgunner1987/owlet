@@ -98,7 +98,7 @@ class OwletConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlowHandler:
         """Get the options flow for this handler."""
-        return OptionsFlowHandler(config_entry)
+        return OptionsFlowHandler()
 
     async def async_step_reauth(
         self, user_input: Mapping[str, Any]
@@ -149,11 +149,11 @@ class OwletConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class OptionsFlowHandler(config_entries.OptionsFlow):
-    """Handle a options flow for owlet."""
+    """Handle a options flow for owlet.
 
-    def __init__(self, config_entry: ConfigEntry) -> None:
-        """Initialise options flow."""
-        self.config_entry = config_entry
+    Home Assistant provides ``self.config_entry`` itself; assigning it was
+    removed in Home Assistant 2025.12.
+    """
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
